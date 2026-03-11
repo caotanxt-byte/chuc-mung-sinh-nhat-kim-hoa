@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Kim Hoa</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+text-align:center;
+font-family:sans-serif;
+overflow:hidden;
+}
+
+h1{
+margin-top:40px;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+/* bánh */
+
+.cake{
+position:absolute;
+bottom:120px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.layer{
+background:pink;
+border-radius:12px;
+margin:auto;
+}
+
+.layer1{width:200px;height:60px}
+.layer2{width:150px;height:50px;margin-top:-10px}
+.layer3{width:100px;height:40px;margin-top:-10px}
+
+/* nến */
+
+.candle{
+width:10px;
+height:35px;
+background:white;
+position:absolute;
+top:-40px;
+}
+
+.candle:nth-child(4){left:25px}
+.candle:nth-child(5){left:45px}
+.candle:nth-child(6){left:65px}
+
+.flame{
+width:15px;
+height:20px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-18px;
+box-shadow:0 0 15px orange;
+}
+
+/* lời chúc */
+
+.message{
+margin-top:40px;
+font-size:22px;
+line-height:40px;
+}
+
+.line{
+opacity:0;
+transition:1s;
+}
+
+.show{
+opacity:1;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday Kim Hoa 🎂</h1>
+
+<button onclick="startMic()">🎤 Thổi nến</button>
+<button onclick="blow()">🔥 Thổi nến thủ công</button>
+
+<div class="message">
+
+<div class="line">Kim Hoa à ❤️</div>
+<div class="line">Tuổi mới thật xinh đẹp ✨</div>
+<div class="line">Tiền nhiều như lá 🍀</div>
+<div class="line">Người yêu nhiều như sao ⭐</div>
+<div class="line">Và sớm trở thành đại gia bao cả thế giới 🌍</div>
+
+</div>
+
+<div class="cake">
+
+<div class="layer layer3"></div>
+<div class="layer layer2"></div>
+<div class="layer layer1"></div>
+
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+
+</div>
+
+<audio id="music"
+src="https://cdn.pixabay.com/audio/2022/10/30/audio_3c2e0c1f11.mp3">
+</audio>
+
+<script>
+
+let blown=false
+
+async function startMic(){
+
+try{
+
+const stream = await navigator.mediaDevices.getUserMedia({audio:true})
+
+alert("Mic đã bật 🎤 Hãy thổi vào mic!")
+
+const audioContext = new (window.AudioContext || window.webkitAudioContext)()
+
+const source = audioContext.createMediaStreamSource(stream)
+
+const analyser = audioContext.createAnalyser()
+
+source.connect(analyser)
+
+const data = new Uint8Array(analyser.frequencyBinCount)
+
+function detect(){
+
+analyser.getByteFrequencyData(data)
+
+let volume = data.reduce((a,b)=>a+b)/data.length
+
+if(volume>30 && !blown){
+
+blown=true
+blow()
+
+}
+
+requestAnimationFrame(detect)
+
+}
+
+detect()
+
+}catch(e){
+
+alert("Trình duyệt chưa cho phép mic 😢")
+
+}
+
+}
+
+function blow(){
+
+document.querySelectorAll(".flame").forEach(f=>{
+f.style.display="none"
+})
+
+document.getElementById("music").play()
+
+showMessage()
+
+}
+
+function showMessage(){
+
+let lines=document.querySelectorAll(".line")
+
+lines.forEach((line,i)=>{
+
+setTimeout(()=>{
+line.classList.add("show")
+},i*1500)
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
